@@ -1,0 +1,8 @@
+{
+  "name": "valentine-api-functions",
+  "version": "1.0.0",
+  "description": "Netlify serverless functions for Valentine gift API",
+  "dependencies": {
+    "uuid": "^9.0.0"
+  }
+}

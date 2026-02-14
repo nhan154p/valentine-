@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mở quà Valentine 💘</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="reveal-page">
+    <div class="music-toggle">
+        <button id="musicBtn" class="music-btn">🔊</button>
+    </div>
+    
+    <canvas id="starfieldCanvas"></canvas>
+    <canvas id="heartCanvas"></canvas>
+    
+    <div class="reveal-container">
+        <!-- Gift Box Stage -->
+        <div id="giftStage" class="gift-stage">
+            <div class="sparkles"></div>
+            <div class="gift-box">
+                <div class="gift-lid"></div>
+                <div class="gift-body"></div>
+                <div class="gift-ribbon"></div>
+            </div>
+            <button id="openBtn" class="open-btn">💝 MỞ QUÀ VALENTINE 💝</button>
+        </div>
+        
+        <!-- Message Reveal -->
+        <div id="messageStage" class="message-stage hidden">
+            <div id="messageContent" class="message-content hidden">
+                <p id="headerText" class="message-header"></p>
+                <p id="messageText" class="message-body"></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/audio.js"></script>
+    <script src="/starfield.js"></script>
+    <script src="/hearts.js"></script>
+    <script src="/letters.js"></script>
+    <script src="/reveal.js"></script>
+</body>
+</html>
