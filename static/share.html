@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chia sẻ món quà 💝</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="share-page">
+    <div class="floating-hearts-bg"></div>
+    
+    <div class="music-toggle">
+        <button id="musicBtn" class="music-btn">🔊</button>
+    </div>
+    
+    <div class="container share-container">
+        <h1 class="glow-text">🎁 Món quà của bạn đã sẵn sàng 💝</h1>
+        <p class="subtitle">Hãy gửi link này cho người bạn thương nhé 💕</p>
+        
+        <div class="hint-box">
+            💡 Dặn người ấy mở vào lúc yên tĩnh để cảm nhận trọn vẹn nha 😉
+        </div>
+        
+        <div class="link-box">
+            <input type="text" id="giftLink" readonly>
+            <button id="copyBtn" class="btn-secondary">📋 Copy link</button>
+        </div>
+        
+        <div class="share-buttons">
+            <button id="shareBtn" class="btn-secondary">💬 Chia sẻ ngay</button>
+            <button onclick="window.location.href='/'" class="btn-secondary">➕ Tạo quà mới</button>
+        </div>
+    </div>
+    
+    <script src="/audio.js"></script>
+    <script src="/floating-hearts.js"></script>
+    <script>
+        const giftId = window.location.pathname.split('/').pop();
+        const giftLink = `${window.location.origin}/gift/${giftId}`;
+        
+        document.getElementById("giftLink").value = giftLink;
+        
+        document.getElementById("copyBtn").addEventListener("click", function() {
+            navigator.clipboard.writeText(giftLink);
+            this.textContent = "✅ Đã copy!";
+            setTimeout(() => this.textContent = "📋 Copy link", 2000);
+        });
+        
+        document.getElementById("shareBtn").addEventListener("click", function() {
+            if (navigator.share) {
+                navigator.share({
+                    title: "Món quà Valentine",
+                    text: "Hãy mở link này để nhận quà Valentine của tôi!",
+                    url: giftLink
+                });
+            } else {
+                alert("Vui lòng copy link và chia sẻ thủ công!");
+            }
+        });
+    </script>
+</body>
+</html>

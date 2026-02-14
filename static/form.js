@@ -14,7 +14,7 @@ form.addEventListener("submit", async function(e) {
     const message = messageInput.value;
     
     try {
-        const response = await fetch("/api/create-gift", {
+        const response = await fetch("/.netlify/functions/api", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -22,7 +22,8 @@ form.addEventListener("submit", async function(e) {
             body: JSON.stringify({
                 from: fromName,
                 to: toName,
-                message: message
+                message: message,
+                action: "create-gift"
             })
         });
         

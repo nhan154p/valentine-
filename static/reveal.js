@@ -6,7 +6,7 @@ const giftLid = document.querySelector('.gift-lid');
 let giftData = null;
 
 // Fetch gift data
-fetch(`/api/gift/${giftId}`)
+fetch(`/.netlify/functions/api?id=${giftId}`)
     .then(res => res.json())
     .then(data => {
         giftData = data;

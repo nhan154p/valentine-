@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi món quà Valentine 💌</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="form-page">
+    <div class="floating-hearts-bg"></div>
+    
+    <div class="music-toggle">
+        <button id="musicBtn" class="music-btn">🔊</button>
+    </div>
+    
+    <div class="container">
+        <h1 class="glow-text">🌹 Gửi món quà Valentine 💌</h1>
+        
+        <form id="giftForm" class="gift-form">
+            <div class="form-group">
+                <label for="fromName">💌 Tên của bạn</label>
+                <input type="text" id="fromName" name="from" placeholder="Ví dụ: Minh" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="toName">💖 Tên người bạn thích</label>
+                <input type="text" id="toName" name="to" placeholder="Ví dụ: Lan" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">✍️ Lời nhắn yêu thương</label>
+                <textarea id="message" name="message" placeholder="Anh có điều muốn nói..." maxlength="150" required></textarea>
+                <small id="charCount">0/150</small>
+            </div>
+            
+            <button type="submit" class="btn-primary">🎀 Tạo món quà Valentine</button>
+        </form>
+    </div>
+    
+    <script src="/audio.js"></script>
+    <script src="/floating-hearts.js"></script>
+    <script src="/form.js"></script>
+</body>
+</html>

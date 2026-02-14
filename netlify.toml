@@ -6,22 +6,24 @@
 [context.production]
   environment = { NODE_ENV = "production" }
 
+# Single Page App redirects
 [[redirects]]
   from = "/"
   to = "/index.html"
   status = 200
 
 [[redirects]]
-  from = "/gift/:giftId"
+  from = "/gift/*"
   to = "/reveal.html"
   status = 200
 
 [[redirects]]
-  from = "/share/:giftId"
+  from = "/share/*"
   to = "/share.html"
   status = 200
 
+# API redirects
 [[redirects]]
   from = "/api/*"
-  to = "/.netlify/functions/api/:splat"
+  to = "/.netlify/functions/api:splat"
   status = 200
